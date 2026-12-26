@@ -28,8 +28,8 @@ modules:
       - install -Dm644 org.duckstation.DuckStation.metainfo.xml ${FLATPAK_DEST}/share/metainfo/org.duckstation.DuckStation.metainfo.xml
     sources:
       - type: file
-        url: https://github.com/stenzek/duckstation/releases/download/v0.1-12640/DuckStation-arm64.AppImage
-        sha256: 340a00596f03bd784a5ef37f85171668159576b23e48e3391c7a7f4a0befb5ab
+        url: https://github.com/stenzek/duckstation/releases/download/v0.1-13282/DuckStation-arm64.AppImage
+        sha256: 7c73d3931ae829b0980668a3d90e6a610325c5bdf202250c87f4cf88851e32a9
         only-arches: [aarch64]
         x-checker-data:
           type: json
@@ -39,8 +39,8 @@ modules:
             map((select(.name=="DuckStation-arm64.AppImage"))) | first | .browser_download_url
           version-query: map(select(.tag_name | startswith("v"))) | first | .tag_name
       - type: file
-        url: https://github.com/stenzek/duckstation/releases/download/v0.1-12640/DuckStation-x64.AppImage
-        sha256: 6a1be1dba27ad54f5278c4268dca53ee0cc99c94394be2bafc99138c54263314
+        url: https://github.com/stenzek/duckstation/releases/download/v0.1-13282/DuckStation-x64.AppImage
+        sha256: 14147d0dde7634f154a5ae407f738e50e08ba6b4b6d7d374c032b9a155d5f8ef
         only-arches: [x86_64]
         x-checker-data:
           type: json

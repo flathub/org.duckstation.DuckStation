@@ -14,22 +14,36 @@ finish-args:
   - --talk-name=org.freedesktop.ScreenSaver
 
 modules:
+  - shared-modules/squashfs-tools/squashfs-tools.json
   - name: duckstation
     buildsystem: simple
     build-commands:
-      - chmod +x DuckStation-*.AppImage
-      - ./DuckStation-*.AppImage --appimage-extract
-      - mv squashfs-root ${FLATPAK_DEST}
-      - mkdir -p /app/bin ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps ${FLATPAK_DEST}/share/applications
-      - ln -s ${FLATPAK_DEST}/squashfs-root/AppRun /app/bin/duckstation-qt
-      - cp ${FLATPAK_DEST}/squashfs-root/org.duckstation.DuckStation.png
-        ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/org.duckstation.DuckStation.png
-      - cp ${FLATPAK_DEST}/squashfs-root/org.duckstation.DuckStation.desktop ${FLATPAK_DEST}/share/applications/org.duckstation.DuckStation.desktop
-      - install -Dm644 org.duckstation.DuckStation.metainfo.xml ${FLATPAK_DEST}/share/metainfo/org.duckstation.DuckStation.metainfo.xml
+      - install -Dm755 -t ${FLATPAK_DEST}/bin apply_extra
+      - install -Dm644 org.duckstation.DuckStation.desktop -t ${FLATPAK_DEST}/share/applications
+      - install -Dm644 org.duckstation.DuckStation.png -t ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps
+      - install -Dm644 org.duckstation.DuckStation.metainfo.xml -t ${FLATPAK_DEST}/share/metainfo
+      - ln -s ${FLATPAK_DEST}/extra/usr/bin/duckstation-qt ${FLATPAK_DEST}/bin/duckstation-qt
     sources:
-      - type: file
+      - type: script
+        dest-filename: apply_extra
+        commands:
+          - |
+            chmod +x DuckStation.AppImage
+            offset=""
+            for candidate in $(grep -aob -- 'hsqs' DuckStation.AppImage | cut -d: -f1); do
+              if unsquashfs -s -o "$candidate" DuckStation.AppImage >/dev/null 2>&1; then
+                offset="$candidate"
+              fi
+            done
+            test -n "$offset"
+            unsquashfs -o "$offset" -d squashfs-root DuckStation.AppImage
+            mv squashfs-root/usr .
+            rm -rf squashfs-root DuckStation.AppImage
+      - type: extra-data
         url: https://github.com/stenzek/duckstation/releases/download/v0.1-13381/DuckStation-arm64.AppImage
+        filename: DuckStation.AppImage
         sha256: 018ca8d2c4ee0556fa4ea4515d72b1da09f1365e3ced3618458788e98c728f5b
+        size: 90759424
         only-arches: [aarch64]
         x-checker-data:
           type: json
@@ -38,9 +52,11 @@ modules:
             map(select(.tag_name | startswith("v"))) | first | .assets |
             map((select(.name=="DuckStation-arm64.AppImage"))) | first | .browser_download_url
           version-query: map(select(.tag_name | startswith("v"))) | first | .tag_name
-      - type: file
+      - type: extra-data
         url: https://github.com/stenzek/duckstation/releases/download/v0.1-13381/DuckStation-x64.AppImage
+        filename: DuckStation.AppImage
         sha256: c9907a1461f53128ac6e13d81253fd9c2a4b1996b7905d4583d375b2ac258afa
+        size: 97685792
         only-arches: [x86_64]
         x-checker-data:
           type: json
@@ -51,3 +67,7 @@ modules:
           version-query: map(select(.tag_name | startswith("v"))) | first | .tag_name
       - type: file
         path: org.duckstation.DuckStation.metainfo.xml
+      - type: file
+        path: org.duckstation.DuckStation.desktop
+      - type: file
+        path: org.duckstation.DuckStation.png

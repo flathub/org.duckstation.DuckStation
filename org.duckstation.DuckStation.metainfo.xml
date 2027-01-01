@@ -30,6 +30,10 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="v0.1-13381" date="2026-12-26">
+      <url type="details">https://github.com/stenzek/duckstation/releases/tag/v0.1-13381</url>
+      <description></description>
+    </release>
     <release version="v0.1-12640" date="2026-11-19">
       <url type="details">https://github.com/stenzek/duckstation/releases/tag/v0.1-12640</url>
       <description></description>

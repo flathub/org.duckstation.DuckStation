@@ -1,6 +1,6 @@
 # Flatpak for DuckStation
 
-To comply with the CC-BY-NC-ND-4.0 license of the project, the AppImage is used instead of compiling the project. 
+To comply with the CC-BY-NC-ND-4.0 and PolyForm-Strict-1.0.0 license of the project, the AppImage is used instead of compiling the project. 
 
 ## Installation
 
